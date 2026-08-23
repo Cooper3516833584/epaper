@@ -265,7 +265,9 @@ void getWeatherOpenMeteo() {
     int httpCode = http.GET();
     if (httpCode > 0) {
       String payload = http.getString();
-      JsonDocument doc; 
+      // ArduinoJson 6 (the version installed with this project) requires an
+      // explicit capacity; this also keeps the sketch compatible with v6/v7.
+      DynamicJsonDocument doc(1024); 
       deserializeJson(doc, payload);
       float tempFloat = doc["current_weather"]["temperature"];
       temperature = (int)tempFloat;
